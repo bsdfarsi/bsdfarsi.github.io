@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایش آنلاین FreeBSD و خانواده BSD | بی‌اس‌دی فارسی</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; margin: 0; }
+        .layout-wrapper { display: flex; min-height: 100vh; }
+    </style>
+
+    
+    <link rel="stylesheet" href="../css/main.css">
+    
+</head>
+<script>
+    // Theme initialization (at the top to prevent flicker)
+    (function() {
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    })();
+</script>
+<body>
+
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+        <button class="hamburger-btn" id="menuBtn" aria-label="Toggle Menu" aria-controls="sidebar" aria-expanded="false">
+            <span class="hamburger-icon" aria-hidden="true">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </span>
+        </button>
+
+        <a class="site-brand" href="../">
+            <span class="brand-mark" aria-hidden="true">BSD</span>
+            <span class="brand-text">
+                <span class="brand-name">
+                    <span class="lang-fa">بی‌اس‌دی فارسی</span>
+                    <span class="lang-en">BSD Farsi</span>
+                </span>
+                <span class="brand-tagline">BSD USER GROUP</span>
+            </span>
+        </a>
+
+        <div class="header-search" id="headerSearch"
+             data-index="../search/search_index.json"
+             data-base="../">
+            <button type="button" class="search-mobile-toggle" id="searchMobileToggle" aria-label="جستجو در سایت / Search documentation" title="جستجو">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M16.5 16.5 21 21"></path>
+                </svg>
+            </button>
+            <div class="search-bar-inner">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <path d="M16.5 16.5 21 21"></path>
+                    </svg>
+                </span>
+                <input type="search" class="search-input" id="siteSearch" placeholder="جستجو در سایت…"
+                       aria-label="جستجو در سایت" autocomplete="off" spellcheck="false">
+                <button type="button" class="search-mobile-close" id="searchMobileClose" aria-label="بستن جستجو / Close search">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div class="header-actions">
+            <div class="lang-toggle" role="group" aria-label="انتخاب زبان / Language selection">
+                <button type="button" class="lang-btn active" data-lang="fa" id="langFa" aria-pressed="true" title="فارسی">فا</button>
+                <button type="button" class="lang-btn" data-lang="en" id="langEn" aria-pressed="false" title="English">EN</button>
+            </div>
+            <div class="theme-toggle">
+                <label class="switch" for="theme-switch" aria-label="تغییر پوسته تاریک و روشن">
+                    <input type="checkbox" id="theme-switch">
+                    <span class="slider">
+                        <svg class="icon icon-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon icon-moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </span>
+                </label>
+            </div>
+            <div class="header-separator" aria-hidden="true"></div>
+            <div class="header-socials">
+                <a class="header-link" href="https://t.me/bsdfarsi" target="_blank" rel="noopener" aria-label="کانال تلگرام بی‌اس‌دی فارسی">
+                    <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8-1.68 7.92c-.12.58-.47.72-.96.45l-2.6-1.92-1.25 1.21c-.14.14-.26.26-.53.26l.19-2.65 4.82-4.35c.21-.19-.05-.29-.32-.11l-5.96 3.75-2.57-.8c-.56-.17-.57-.56.12-.83l10.05-3.87c.47-.17.88.11.73.94z"/>
+                    </svg>
+                </a>
+                <a class="header-link" href="https://github.com/bsdfarsi" target="_blank" rel="noopener" aria-label="گیت‌هاب بی‌اس‌دی فارسی">
+                    <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+    </div>
+</header>
+
+<div class="layout-wrapper">
+
+    <aside class="sidebar" id="sidebar">
+        <ul class="sidebar-menu">
+            
+            <li>
+                <a href=".." class="">
+                    <span class="lang-fa">نصب NetBSD در QEMU/KVM</span>
+                    <span class="lang-en">
+                        Deploying NetBSD on QEMU/KVM
+                    </span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="./" class="active">
+                    <span class="lang-fa">آزمایش آنلاین FreeBSD و خانواده BSD</span>
+                    <span class="lang-en">
+                        Try FreeBSD & BSD Online
+                        
+                    </span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="../dragonflybsd/" class="">
+                    <span class="lang-fa">معرفی سیستم‌عامل DragonflyBSD</span>
+                    <span class="lang-en">
+                        Introduction to DragonFly BSD
+                        
+                    </span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="../freebsd-day/" class="">
+                    <span class="lang-fa">اولین رویداد (FreeBSD Day)</span>
+                    <span class="lang-en">
+                        First Online Event (FreeBSD Day)
+                        
+                    </span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="../rules/" class="">
+                    <span class="lang-fa">مرام‌نامه جامعه</span>
+                    <span class="lang-en">
+                        Community Code of Conduct
+                        
+                    </span>
+                </a>
+            </li>
+            
+            <li>
+                <a href="../license/" class="">
+                    <span class="lang-fa">تحلیل لایسنس (BSD vs GPL)</span>
+                    <span class="lang-en">
+                        License Analysis (BSD vs GPL)
+                        
+                    </span>
+                </a>
+            </li>
+            
+        </ul>
+
+        <div class="sidebar-footer">
+            <a href="https://github.com/bsdfarsi" target="_blank" rel="noopener" class="sidebar-social-btn" aria-label="GitHub">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                <span class="lang-fa">گیت‌هاب</span>
+                <span class="lang-en">GitHub</span>
+            </a>
+            <a href="https://t.me/bsdfarsi" target="_blank" rel="noopener" class="sidebar-social-btn" aria-label="Telegram">
+                <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8-1.68 7.92c-.12.58-.47.72-.96.45l-2.6-1.92-1.25 1.21c-.14.14-.26.26-.53.26l.19-2.65 4.82-4.35c.21-.19-.05-.29-.32-.11l-5.96 3.75-2.57-.8c-.56-.17-.57-.56.12-.83l10.05-3.87c.47-.17.88.11.73.94z"/>
+                </svg>
+                <span class="lang-fa">تلگرام</span>
+                <span class="lang-en">Telegram</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <main class="main-content">
+        <article class="doc-section">
+            <div class="lang-fa">
+<h1 id="freebsd-bsd">آزمایش آنلاین FreeBSD و خانواده BSD در مرورگر</h1>
+<p>بدون نیاز به دانلود فایل ISO، ساخت ماشین مجازی یا نصب QEMU/VirtualBox روی سیستم شخصی، می‌توانید سیستم‌عامل <strong>FreeBSD</strong> و نسخه‌های کلاسیک و مدرن خانواده <strong>BSD</strong> را مستقیماً درون مرورگر خود اجرا و آزمایش کنید.</p>
+<p>این آزمایشگاه ترکیبی دو مسیر مکمل در اختیار شما می‌گذارد:</p>
+<ol>
+<li><strong>اجرای آنی درون مرورگر (Client-Side WebAssembly):</strong> مبتنی بر شبیه‌ساز <code>v86</code> که مستقیماً روی مرورگر شما اجرا می‌شود و علاوه بر FreeBSD، امکان تجربه <strong>دوران طلایی تاریخ BSD</strong> (از <code>386BSD 0.1</code> و <code>BSD/OS</code> تا <code>NetBSD</code> و <code>OpenBSD</code>) را در چند ثانیه فراهم می‌کند.</li>
+<li><strong>ماشین‌های ابری QEMU (نسخه‌های ۶۴بیتی جدید):</strong> برای تست نسخه‌های جدید <strong>FreeBSD 14.x / 15.x</strong> و <strong>DragonFly BSD</strong> با منابع کامل سرور ابری از طریق سرویس‌های معتبر آنلاین.</li>
+</ol>
+</div>
+<div class="lang-en">
+<h1 id="try-freebsd-the-bsd-era-online-in-your-browser">Try FreeBSD &amp; the BSD Era Online in Your Browser</h1>
+<p>Test and explore <strong>FreeBSD</strong>—alongside modern and historic <strong>BSD</strong> operating systems—directly inside your web browser with zero ISO downloads, zero local hypervisor setup, and zero installation overhead.</p>
+<p>This interactive lab combines two complementary approaches for maximum efficiency:</p>
+<ol>
+<li><strong>Instant In-Browser Sandbox (Client-Side WebAssembly):</strong> Powered by <code>v86</code>, running directly inside this page to boot <strong>FreeBSD 12.0</strong> instantaneously from a saved memory snapshot—plus key milestones across the <strong>BSD era</strong> (<code>386BSD 0.1</code>, <code>BSD/OS</code>, <code>NetBSD 4.0</code>, and <code>OpenBSD 6.6</code>).</li>
+<li><strong>Cloud-Hosted 64-bit QEMU Instances:</strong> Direct launchers to trusted cloud virtualization platforms for testing the latest <strong>FreeBSD 14.x / 15.x</strong> releases and <strong>DragonFly BSD</strong> with full server resources.</li>
+</ol>
+</div>
+<div class="bsd-lab-shell" id="bsdLabShell" data-state="idle">
+    <div class="bsd-lab-toolbar">
+        <div class="bsd-lab-status">
+            <span class="bsd-status-dot" aria-hidden="true"></span>
+            <span id="bsdActiveTitle">FreeBSD 12.0 (Instant)</span>
+            <span class="bsd-era-badge" id="bsdActiveBadge">
+                <span class="lang-fa">آماده اجرا</span>
+                <span class="lang-en">Ready</span>
+            </span>
+        </div>
+        <div class="bsd-lab-actions">
+            <button type="button" class="bsd-btn bsd-btn-primary" id="bsdBootBtn">
+                <span class="lang-fa">▶ اجرای زنده</span>
+                <span class="lang-en">▶ Boot Live</span>
+            </button>
+            <button type="button" class="bsd-btn" id="bsdResetBtn" disabled>
+                <span class="lang-fa">↻ راه‌اندازی مجدد</span>
+                <span class="lang-en">↻ Reload</span>
+            </button>
+            <button type="button" class="bsd-btn" id="bsdStopBtn" disabled>
+                <span class="lang-fa">■ توقف</span>
+                <span class="lang-en">■ Stop</span>
+            </button>
+            <button type="button" class="bsd-btn" id="bsdFullscreenBtn">
+                <span class="lang-fa">⛶ تمام‌صفحه</span>
+                <span class="lang-en">⛶ Fullscreen</span>
+            </button>
+            <a class="bsd-btn" id="bsdExternalLink" href="https://copy.sh/v86/?profile=freebsd" target="_blank" rel="noopener noreferrer">
+                <span class="lang-fa">↗ تب جدید</span>
+                <span class="lang-en">↗ New Tab</span>
+            </a>
+        </div>
+    </div>
+    <div class="bsd-profile-strip" id="bsdProfileStrip" role="tablist" aria-label="BSD Profiles">
+        <button type="button" class="bsd-profile-btn active" data-profile="freebsd" role="tab" aria-selected="true">
+            <span class="bsd-profile-title">FreeBSD 12.0 <span class="bsd-profile-tag">Snapshot</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">بوت فوری • CLI • ۱۶+ مگابایت</span>
+                <span class="lang-en">Instant boot • CLI • 16+ MB</span>
+            </span>
+        </button>
+        <button type="button" class="bsd-profile-btn" data-profile="freebsd-boot" role="tab" aria-selected="false">
+            <span class="bsd-profile-title">FreeBSD 12.0 <span class="bsd-profile-tag">Cold Boot</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">بوت کامل از کرنل و لودر</span>
+                <span class="lang-en">Full loader &amp; kernel boot</span>
+            </span>
+        </button>
+        <button type="button" class="bsd-profile-btn" data-profile="openbsd" role="tab" aria-selected="false">
+            <span class="bsd-profile-title">OpenBSD 6.6 <span class="bsd-profile-tag">Security</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">محیط CLI • ۱۱+ مگابایت</span>
+                <span class="lang-en">CLI shell • 11+ MB</span>
+            </span>
+        </button>
+        <button type="button" class="bsd-profile-btn" data-profile="netbsd" role="tab" aria-selected="false">
+            <span class="bsd-profile-title">NetBSD 4.0 <span class="bsd-profile-tag">Xorg GUI</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">محیط گرافیکی X11 • ۲۳+ مگابایت</span>
+                <span class="lang-en">Xorg desktop • 23+ MB</span>
+            </span>
+        </button>
+        <button type="button" class="bsd-profile-btn" data-profile="386bsd" role="tab" aria-selected="false">
+            <span class="bsd-profile-title">386BSD 0.1 <span class="bsd-profile-tag">1992 Era</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">آغاز عصر BSD آزاد • ۵ مگابایت</span>
+                <span class="lang-en">Early free i386 BSD • 5+ MB</span>
+            </span>
+        </button>
+        <button type="button" class="bsd-profile-btn" data-profile="bsdos" role="tab" aria-selected="false">
+            <span class="bsd-profile-title">BSD/OS <span class="bsd-profile-tag">1993 Era</span></span>
+            <span class="bsd-profile-meta">
+                <span class="lang-fa">یونیکس برکلی با gcc • ۱۰+ مگابایت</span>
+                <span class="lang-en">Historic BSD + gcc • 10+ MB</span>
+            </span>
+        </button>
+    </div>
+    <div class="bsd-viewport" id="bsdViewport">
+        <div class="bsd-standby" id="bsdStandby">
+            <div class="bsd-standby-icon">BSD</div>
+            <h3 id="bsdStandbyHeading">FreeBSD 12.0 (Instant Snapshot)</h3>
+            <p id="bsdStandbyDesc">
+                <span class="lang-fa">پروفایل انتخاب‌شده مستقیماً با WebAssembly در مرورگر شما بوت می‌شود (بدون نیاز به دانلود ISO کامل). برای شروع، دکمه زیر را بزنید.</span>
+                <span class="lang-en">The selected profile boots directly in your browser via WebAssembly using chunked streaming (no full ISO download). Click below to launch.</span>
+            </p>
+            <div class="bsd-standby-specs" id="bsdStandbySpecs">
+                <span class="bsd-spec-pill">x86 WebAssembly (v86)</span>
+                <span class="bsd-spec-pill">
+                    <span class="lang-fa">استریم هوشمند دیسک</span>
+                    <span class="lang-en">Chunked Disk Streaming</span>
+                </span>
+                <span class="bsd-spec-pill">
+                    <span class="lang-fa">بدون نصب و ایزوله</span>
+                    <span class="lang-en">Zero-Install Sandbox</span>
+                </span>
+            </div>
+            <button type="button" class="bsd-btn bsd-btn-primary bsd-standby-cta" id="bsdStandbyStartBtn">
+                <span class="lang-fa">▶ اجرای FreeBSD در مرورگر</span>
+                <span class="lang-en">▶ Launch FreeBSD in Browser</span>
+            </button>
+        </div>
+    </div>
+    <div class="bsd-lab-note">
+        <span>
+            <span class="lang-fa">نکته: پس از بارگذاری محیط، برای فعال شدن کیبورد یک بار روی صفحه کنسول کلیک کنید. قدرت‌گرفته از موتور متن‌باز <strong>v86 (copy.sh)</strong>.</span>
+            <span class="lang-en">Tip: Click inside the console screen after boot to capture keyboard input. Powered by the open-source <strong>v86 (copy.sh)</strong> WebAssembly emulator.</span>
+        </span>
+        <span id="bsdProfileHint">
+            <span class="lang-fa">پروفایل فعال: <code>?profile=freebsd</code></span>
+            <span class="lang-en">Active profile: <code>?profile=freebsd</code></span>
+        </span>
+    </div>
+</div>
+
+<div class="lang-fa">
+<blockquote>
+<h3 id="freebsd-14x-15x-dragonfly-bsd">پلتفرم‌های ابری برای تست نسخه‌های جدید ۶۴بیتی (FreeBSD 14.x / 15.x و DragonFly BSD)</h3>
+</blockquote>
+<p>اگر به <strong>آخرین نسخه‌های ۶۴بیتی FreeBSD</strong> (مثل FreeBSD 14 و 15)، رم بالاتر، شبکه کامل یا تست محیط نصاب <code>bsdinstall</code> و فایل‌سیستم ZFS نیاز دارید، ماشین‌های ابری QEMU زیر بدون نیاز به نصب روی سیستم شما مستقیماً در مرورگر اجرا می‌شوند:</p>
+<div class="bsd-cloud-grid">
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">DistroSea — FreeBSD</span>
+<span class="bsd-cloud-badge">FreeBSD 12.4 – 15.1</span>
+</div>
+<p class="bsd-cloud-desc">اجرای مستقیم ایمیج‌های رسمی DVD1 فری‌بی‌اس‌دی روی سرورهای ابری QEMU و نمایش زنده در مرورگر. مناسب برای تست نسخه‌های روز و بررسی نصاب bsdinstall و ZFS.</p>
+<a class="bsd-btn bsd-btn-primary" href="https://distrosea.com/select/freebsd/" target="_blank" rel="noopener noreferrer">اجرای FreeBSD در DistroSea ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">DistroSea — DragonFly BSD</span>
+<span class="bsd-cloud-badge">QEMU Cloud</span>
+</div>
+<p class="bsd-cloud-desc">آزمایش آنلاین سیستم‌عامل DragonFly BSD بدون دانلود ISO. مکملی عالی برای مطالعه مقاله معرفی DragonFly و فایل‌سیستم HAMMER2 در همین سایت.</p>
+<a class="bsd-btn" href="https://distrosea.com/select/dragonflybsd/" target="_blank" rel="noopener noreferrer">اجرای DragonFly در DistroSea ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">Instant Workstation</span>
+<span class="bsd-cloud-badge">VNC &amp; SSH</span>
+</div>
+<p class="bsd-cloud-desc">ایستگاه کاری آنلاین با پشتیبانی از FreeBSD، OpenBSD، NetBSD، DragonFly BSD، GhostBSD و HardenedBSD از طریق مرورگر (VNC گرافیکی یا ترمینال SSH).</p>
+<a class="bsd-btn" href="https://instantworkstation.com/app/" target="_blank" rel="noopener noreferrer">ورود به Instant Workstation ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">SDF Public Access UNIX</span>
+<span class="bsd-cloud-badge">NetBSD Shell</span>
+</div>
+<p class="bsd-cloud-desc">یکی از قدیمی‌ترین سیستم‌های یونیکس عمومی جهان (تأسیس ۱۹۸۷) بر پایه NetBSD؛ مناسب برای تجربه شل واقعی، ابزارهای کلاسیک یونیکس و کامپایلرها.</p>
+<a class="bsd-btn" href="https://sdf.org/" target="_blank" rel="noopener noreferrer">مشاهده SDF.org ↗</a>
+</div>
+</div>
+<blockquote>
+<h3 id="_1">مقایسه سریع: کدام روش تست آنلاین برای شما بهتر است؟</h3>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>معیار</th>
+<th>شبیه‌ساز مرورگری داخلی (v86)</th>
+<th>ماشین ابری DistroSea / Instant Workstation</th>
+<th>شل عمومی SDF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>سرعت شروع</strong></td>
+<td>بسیار سریع (چند ثانیه با Snapshot)</td>
+<td>نیازمند صف و بوت QEMU ابری</td>
+<td>فوری پس از ساخت اکانت</td>
+</tr>
+<tr>
+<td><strong>معماری و نسخه</strong></td>
+<td>۳۲بیتی (FreeBSD 12.0 و نسخه‌های تاریخی BSD)</td>
+<td>۶۴بیتی جدید (تا FreeBSD 15.x)</td>
+<td>NetBSD چندکاربره واقعی</td>
+</tr>
+<tr>
+<td><strong>محل اجرا</strong></td>
+<td>۱۰۰٪ سمت کاربر (WebAssembly)</td>
+<td>سرور ابری راه‌دور</td>
+<td>سرور یونیکس راه‌دور</td>
+</tr>
+<tr>
+<td><strong>کاربرد پیشنهادی</strong></td>
+<td>تست سریع شل، یادگیری دستورات BSD و مرور تاریخ BSD</td>
+<td>تست ZFS، نصاب bsdinstall و نسخه‌های مدرن</td>
+<td>تمرین کار روزمره در محیط کلاسیک UNIX/BSD</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="freebsd">دستورات پیشنهادی برای شروع تست در FreeBSD</h3>
+</blockquote>
+<p>پس از بوت شدن کنسول FreeBSD، می‌توانید با دستورات زیر ساختار سیستم، کرنل و ابزارهای بومی را بررسی کنید:</p>
+<div class="bsd-cheatsheet-grid">
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">uname -a</code>
+<button type="button" class="bsd-copy-btn" data-copy="uname -a">کپی</button>
+</div>
+<div class="bsd-cmd-desc">نمایش نسخه کرنل، معماری پردازنده و نام میزبان در BSD</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">freebsd-version -ku</code>
+<button type="button" class="bsd-copy-btn" data-copy="freebsd-version -ku">کپی</button>
+</div>
+<div class="bsd-cmd-desc">مشاهده دقیق نسخه کرنل (Kernel) و فضای کاربری (Userland)</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">dmesg | head -n 25</code>
+<button type="button" class="bsd-copy-btn" data-copy="dmesg | head -n 25">کپی</button>
+</div>
+<div class="bsd-cmd-desc">بررسی گزارش شناسایی سخت‌افزار و بوت کرنل</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">man hier</code>
+<button type="button" class="bsd-copy-btn" data-copy="man hier">کپی</button>
+</div>
+<div class="bsd-cmd-desc">مطالعه مستند بومی ساختار دایرکتوری‌های سیستم‌عامل BSD</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">sysctl hw.model hw.ncpu hw.physmem</code>
+<button type="button" class="bsd-copy-btn" data-copy="sysctl hw.model hw.ncpu hw.physmem">کپی</button>
+</div>
+<div class="bsd-cmd-desc">مشاهده مشخصات سخت‌افزاری ماشین مجازی از طریق sysctl</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">ifconfig -a</code>
+<button type="button" class="bsd-copy-btn" data-copy="ifconfig -a">کپی</button>
+</div>
+<div class="bsd-cmd-desc">مشاهده اینترفیس‌های شبکه و وضعیت آدرس‌دهی</div>
+</div>
+</div>
+<blockquote>
+<h3 id="bsd">راهنمای پروفایل‌های دوران BSD در آزمایشگاه مرورگر</h3>
+</blockquote>
+<ul>
+<li><strong>FreeBSD 12.0 (Instant Snapshot):</strong> بهترین انتخاب برای تست فوری شل <code>sh</code>/<code>csh</code>، ساختار فایل‌سیستم، ابزارهای <code>sysctl</code>، <code>ifconfig</code> و آزمایش دستورات پایه بدون معطلی.</li>
+<li><strong>FreeBSD 12.0 (Cold Boot):</strong> مناسب زمانی که می‌خواهید منوی بوت معروف FreeBSD (Beastie Loader) و خروجی کامل بوت کرنل را از ثانیه صفر ببینید.</li>
+<li><strong>OpenBSD 6.6:</strong> مناسب برای آشنایی با طراحی امنیتی‌محور پروژه OpenBSD، شل <code>ksh</code> و ابزارهای بومی آن.</li>
+<li><strong>NetBSD 4.0 (Xorg):</strong> نمایش عملی شعار <em>"Of course it runs NetBSD"</em> به همراه محیط گرافیکی X11 مستقیم در مرورگر.</li>
+<li><strong>386BSD 0.1 (1992) و BSD/OS (1993):</strong> سفر به ریشه‌های تاریخی خانواده BSD؛ <code>386BSD</code> نقطه عطفی است که بعدها پروژه‌های FreeBSD و NetBSD از دل آن متولد شدند.</li>
+</ul>
+</div>
+<div class="lang-en">
+<blockquote>
+<h3 id="cloud-qemu-platforms-for-modern-64-bit-freebsd-14x-15x-dragonfly-bsd">Cloud QEMU Platforms for Modern 64-bit FreeBSD (14.x / 15.x) &amp; DragonFly BSD</h3>
+</blockquote>
+<p>When you need <strong>the latest 64-bit FreeBSD releases</strong> (14.x / 15.x), higher memory, ZFS testing, or the <code>bsdinstall</code> workflow, these cloud-hosted QEMU platforms run full virtual machines on remote servers and stream directly to your browser:</p>
+<div class="bsd-cloud-grid">
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">DistroSea — FreeBSD</span>
+<span class="bsd-cloud-badge">FreeBSD 12.4 – 15.1</span>
+</div>
+<p class="bsd-cloud-desc">Boots official FreeBSD DVD1 installation media inside cloud-hosted QEMU sessions. Ideal for testing recent releases, ZFS pools, and the interactive installer.</p>
+<a class="bsd-btn bsd-btn-primary" href="https://distrosea.com/select/freebsd/" target="_blank" rel="noopener noreferrer">Launch FreeBSD on DistroSea ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">DistroSea — DragonFly BSD</span>
+<span class="bsd-cloud-badge">QEMU Cloud</span>
+</div>
+<p class="bsd-cloud-desc">Test DragonFly BSD online without downloading an ISO—a great hands-on companion to our DragonFly BSD &amp; HAMMER2 technical deep dive.</p>
+<a class="bsd-btn" href="https://distrosea.com/select/dragonflybsd/" target="_blank" rel="noopener noreferrer">Launch DragonFly on DistroSea ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">Instant Workstation</span>
+<span class="bsd-cloud-badge">VNC &amp; SSH</span>
+</div>
+<p class="bsd-cloud-desc">On-demand browser workstations supporting FreeBSD, OpenBSD, NetBSD, DragonFly BSD, GhostBSD, and HardenedBSD via VNC desktop or SSH terminal views.</p>
+<a class="bsd-btn" href="https://instantworkstation.com/app/" target="_blank" rel="noopener noreferrer">Open Instant Workstation ↗</a>
+</div>
+<div class="bsd-cloud-card">
+<div class="bsd-cloud-header">
+<span class="bsd-cloud-title">SDF Public Access UNIX</span>
+<span class="bsd-cloud-badge">NetBSD Shell</span>
+</div>
+<p class="bsd-cloud-desc">Historic public-access UNIX system (est. 1987) powered by NetBSD. Ideal for practicing real multi-user UNIX shells, compilers, and classic BSD tooling.</p>
+<a class="bsd-btn" href="https://sdf.org/" target="_blank" rel="noopener noreferrer">Visit SDF.org ↗</a>
+</div>
+</div>
+<blockquote>
+<h3 id="quick-comparison-choosing-the-right-online-bsd-environment">Quick Comparison: Choosing the Right Online BSD Environment</h3>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Criteria</th>
+<th>Embedded Browser Sandbox (<code>v86</code>)</th>
+<th>Cloud QEMU (<code>DistroSea</code> / <code>Instant Workstation</code>)</th>
+<th>Public UNIX Shell (<code>SDF</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Startup Speed</strong></td>
+<td>Near-instant (via state snapshot)</td>
+<td>Queue + cloud VM boot time</td>
+<td>Instant once registered</td>
+</tr>
+<tr>
+<td><strong>Architecture &amp; Era</strong></td>
+<td>32-bit x86 (FreeBSD 12.0 &amp; historic BSDs)</td>
+<td>Modern 64-bit (up to FreeBSD 15.x)</td>
+<td>Live multi-user NetBSD</td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>100% client-side (WebAssembly)</td>
+<td>Remote cloud hypervisor</td>
+<td>Remote UNIX host</td>
+</tr>
+<tr>
+<td><strong>Best For</strong></td>
+<td>Fast CLI practice, <code>man</code> pages, BSD history exploration</td>
+<td>Testing ZFS, <code>bsdinstall</code>, latest releases</td>
+<td>Real persistent shell &amp; UNIX workflow</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<h3 id="first-commands-to-try-inside-freebsd">First Commands to Try Inside FreeBSD</h3>
+</blockquote>
+<p>Once the FreeBSD console is up, explore the kernel, userland separation, hardware tree, and BSD manual pages with these commands:</p>
+<div class="bsd-cheatsheet-grid">
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">uname -a</code>
+<button type="button" class="bsd-copy-btn" data-copy="uname -a">Copy</button>
+</div>
+<div class="bsd-cmd-desc">Inspect BSD kernel version, architecture, and system identity</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">freebsd-version -ku</code>
+<button type="button" class="bsd-copy-btn" data-copy="freebsd-version -ku">Copy</button>
+</div>
+<div class="bsd-cmd-desc">Check installed kernel and userland versions separately</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">dmesg | head -n 25</code>
+<button type="button" class="bsd-copy-btn" data-copy="dmesg | head -n 25">Copy</button>
+</div>
+<div class="bsd-cmd-desc">Inspect kernel boot diagnostics and detected devices</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">man hier</code>
+<button type="button" class="bsd-copy-btn" data-copy="man hier">Copy</button>
+</div>
+<div class="bsd-cmd-desc">Read the native BSD filesystem hierarchy manual page</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">sysctl hw.model hw.ncpu hw.physmem</code>
+<button type="button" class="bsd-copy-btn" data-copy="sysctl hw.model hw.ncpu hw.physmem">Copy</button>
+</div>
+<div class="bsd-cmd-desc">Query virtual CPU and memory parameters via sysctl</div>
+</div>
+<div class="bsd-cmd-card">
+<div class="bsd-cmd-top">
+<code class="bsd-cmd-code">ifconfig -a</code>
+<button type="button" class="bsd-copy-btn" data-copy="ifconfig -a">Copy</button>
+</div>
+<div class="bsd-cmd-desc">List network interfaces and link status</div>
+</div>
+</div>
+<blockquote>
+<h3 id="guide-to-the-bsd-era-profiles-in-the-browser-lab">Guide to the BSD Era Profiles in the Browser Lab</h3>
+</blockquote>
+<ul>
+<li><strong>FreeBSD 12.0 (Instant Snapshot):</strong> Best for immediate shell experimentation (<code>sh</code>/<code>csh</code>), <code>sysctl</code>, <code>man</code> pages, and core base utilities without waiting for boot.</li>
+<li><strong>FreeBSD 12.0 (Cold Boot):</strong> Watch the iconic FreeBSD Beastie loader menu and complete kernel initialization from scratch.</li>
+<li><strong>OpenBSD 6.6:</strong> Explore OpenBSD's minimalist, security-first design and default <code>ksh</code> environment.</li>
+<li><strong>NetBSD 4.0 (Xorg):</strong> Experience NetBSD with a full X11 graphical desktop running inside WebAssembly.</li>
+<li><strong>386BSD 0.1 (1992) &amp; BSD/OS (1993):</strong> Step back into the foundational BSD era—<code>386BSD</code> is the historic release from which both FreeBSD and NetBSD originally branched.</li>
+</ul>
+</div>
+<script>
+(function() {
+    const PROFILES = {
+        freebsd: {
+            title: 'FreeBSD 12.0 (Instant)',
+            heading: 'FreeBSD 12.0 (Instant Snapshot)',
+            descFa: 'بوت فوری سیستم‌عامل FreeBSD 12.0 از اسنپ‌شات فشرده در مرورگر؛ مناسب برای تست سریع شل، ابزارهای پایه و دستورات سیستمی.',
+            descEn: 'Instant-boot FreeBSD 12.0 from a compressed state snapshot directly in WebAssembly—ideal for quick CLI and base-system testing.',
+            specs: ['FreeBSD 12.0', '32-bit x86', 'Instant Snapshot', 'CLI Shell']
+        },
+        'freebsd-boot': {
+            title: 'FreeBSD 12.0 (Cold Boot)',
+            heading: 'FreeBSD 12.0 (Full Kernel Boot)',
+            descFa: 'راه‌اندازی کامل FreeBSD از مرحله بوت‌لودر Beastie و نمایش لاگ‌های کرنل تا ورود به محیط شل.',
+            descEn: 'Cold boots FreeBSD from the Beastie bootloader through full kernel initialization into the console.',
+            specs: ['FreeBSD 12.0', '32-bit x86', 'Full Bootloader', 'dmesg Logs']
+        },
+        openbsd: {
+            title: 'OpenBSD 6.6',
+            heading: 'OpenBSD 6.6 (Security-Focused BSD)',
+            descFa: 'تجربه سیستم‌عامل امنیتی‌محور OpenBSD در مرورگر با شل پیش‌فرض ksh و ابزارهای کلاسیک برکلی.',
+            descEn: 'Run security-focused OpenBSD 6.6 inside your browser with its default ksh shell and clean base system.',
+            specs: ['OpenBSD 6.6', '32-bit x86', '11+ MB Stream', 'CLI Shell']
+        },
+        netbsd: {
+            title: 'NetBSD 4.0 (Xorg)',
+            heading: 'NetBSD 4.0 with Xorg Desktop',
+            descFa: 'اجرای NetBSD همراه با محیط گرافیکی X11/Xorg درون مرورگر؛ مناسب برای مشاهده فضای دسکتاپ کلاسیک BSD.',
+            descEn: 'Run NetBSD 4.0 with a live Xorg graphical environment directly inside your browser.',
+            specs: ['NetBSD 4.0', '32-bit x86', 'Xorg GUI', '23+ MB Stream']
+        },
+        '386bsd': {
+            title: '386BSD 0.1 (1992)',
+            heading: '386BSD 0.1 — The 1992 BSD Era Milestone',
+            descFa: 'نسخه تاریخی 386BSD محصول سال ۱۹۹۲؛ ریشه مستقیمی که پروژه‌های FreeBSD و NetBSD از آن متولد شدند.',
+            descEn: 'Historic 1992 release of 386BSD 0.1—the pivotal i386 BSD distribution that gave rise to FreeBSD and NetBSD.',
+            specs: ['386BSD 0.1', '1992 Historic', '5+ MB Stream', 'i386']
+        },
+        bsdos: {
+            title: 'BSD/OS (1993)',
+            heading: 'BSD/OS — 1993 Commercial Berkeley UNIX',
+            descFa: 'سیستم‌عامل تاریخی BSD/OS محصول ۱۹۹۳ شامل کامپایلر gcc و perl5 برای لمس فضای کلاسیک یونیکس دهه ۹۰.',
+            descEn: 'Historic 1993 Berkeley Software Design UNIX environment featuring gcc and perl5.',
+            specs: ['BSD/OS 1993', 'Historic Era', 'gcc + perl5', '10+ MB Stream']
+        }
+    };
+
+    const shell = document.getElementById('bsdLabShell');
+    const viewport = document.getElementById('bsdViewport');
+    const standby = document.getElementById('bsdStandby');
+    const activeTitle = document.getElementById('bsdActiveTitle');
+    const activeBadge = document.getElementById('bsdActiveBadge');
+    const standbyHeading = document.getElementById('bsdStandbyHeading');
+    const standbyDesc = document.getElementById('bsdStandbyDesc');
+    const standbySpecs = document.getElementById('bsdStandbySpecs');
+    const profileHint = document.getElementById('bsdProfileHint');
+    const bootBtn = document.getElementById('bsdBootBtn');
+    const standbyStartBtn = document.getElementById('bsdStandbyStartBtn');
+    const resetBtn = document.getElementById('bsdResetBtn');
+    const stopBtn = document.getElementById('bsdStopBtn');
+    const fullscreenBtn = document.getElementById('bsdFullscreenBtn');
+    const externalLink = document.getElementById('bsdExternalLink');
+    const profileButtons = document.querySelectorAll('#bsdProfileStrip .bsd-profile-btn');
+
+    if (!shell || !viewport) return;
+
+    let currentProfile = 'freebsd';
+    let activeIframe = null;
+
+    function profileUrl(id) {
+        return 'https://copy.sh/v86/?profile=' + encodeURIComponent(id);
+    }
+
+    function setBadge(isRunning) {
+        shell.setAttribute('data-state', isRunning ? 'running' : 'idle');
+        activeBadge.innerHTML = isRunning
+            ? '<span class="lang-fa">در حال اجرا</span><span class="lang-en">Running</span>'
+            : '<span class="lang-fa">آماده اجرا</span><span class="lang-en">Ready</span>';
+        resetBtn.disabled = !isRunning;
+        stopBtn.disabled = !isRunning;
+    }
+
+    function renderSelectedMeta() {
+        const meta = PROFILES[currentProfile] || PROFILES.freebsd;
+        const url = profileUrl(currentProfile);
+
+        activeTitle.textContent = meta.title;
+        standbyHeading.textContent = meta.heading;
+        standbyDesc.innerHTML =
+            '<span class="lang-fa">' + meta.descFa + '</span>' +
+            '<span class="lang-en">' + meta.descEn + '</span>';
+
+        standbySpecs.innerHTML = meta.specs
+            .map(spec => '<span class="bsd-spec-pill">' + spec + '</span>')
+            .join('');
+
+        profileHint.innerHTML =
+            '<span class="lang-fa">پروفایل فعال: <code>?profile=' + currentProfile + '</code></span>' +
+            '<span class="lang-en">Active profile: <code>?profile=' + currentProfile + '</code></span>';
+
+        externalLink.href = url;
+        standbyStartBtn.innerHTML =
+            '<span class="lang-fa">▶ اجرای ' + meta.title + ' در مرورگر</span>' +
+            '<span class="lang-en">▶ Launch ' + meta.title + ' in Browser</span>';
+
+        profileButtons.forEach(btn => {
+            const selected = btn.dataset.profile === currentProfile;
+            btn.classList.toggle('active', selected);
+            btn.setAttribute('aria-selected', String(selected));
+        });
+    }
+
+    function bootSandbox() {
+        const url = profileUrl(currentProfile);
+        if (activeIframe) {
+            activeIframe.remove();
+            activeIframe = null;
+        }
+        standby.style.display = 'none';
+
+        const iframe = document.createElement('iframe');
+        iframe.className = 'bsd-iframe';
+        iframe.src = url;
+        iframe.title = (PROFILES[currentProfile] || PROFILES.freebsd).title + ' Browser Sandbox';
+        iframe.setAttribute('allow', 'fullscreen');
+        iframe.loading = 'eager';
+
+        viewport.appendChild(iframe);
+        activeIframe = iframe;
+        setBadge(true);
+    }
+
+    function stopSandbox() {
+        if (activeIframe) {
+            activeIframe.src = 'about:blank';
+            activeIframe.remove();
+            activeIframe = null;
+        }
+        standby.style.display = 'flex';
+        setBadge(false);
+    }
+
+    profileButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const next = btn.dataset.profile;
+            if (!next || !PROFILES[next]) return;
+            currentProfile = next;
+            renderSelectedMeta();
+            if (activeIframe) {
+                bootSandbox();
+            }
+        });
+    });
+
+    bootBtn.addEventListener('click', bootSandbox);
+    standbyStartBtn.addEventListener('click', bootSandbox);
+    resetBtn.addEventListener('click', bootSandbox);
+    stopBtn.addEventListener('click', stopSandbox);
+
+    fullscreenBtn.addEventListener('click', () => {
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        } else if (shell.requestFullscreen) {
+            shell.requestFullscreen();
+        }
+    });
+
+    document.addEventListener('click', event => {
+        const copyBtn = event.target.closest('.bsd-copy-btn');
+        if (!copyBtn) return;
+        const text = copyBtn.getAttribute('data-copy');
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(() => {
+            if (!copyBtn.dataset.originalLabel) {
+                copyBtn.dataset.originalLabel = copyBtn.textContent;
+            }
+            const isEn = document.documentElement.getAttribute('lang') === 'en';
+            copyBtn.textContent = isEn ? 'Copied!' : 'کپی شد!';
+            clearTimeout(Number(copyBtn.dataset.resetTimer || 0));
+            copyBtn.dataset.resetTimer = String(setTimeout(() => {
+                copyBtn.textContent = copyBtn.dataset.originalLabel;
+            }, 1400));
+        }).catch(() => {});
+    });
+
+    renderSelectedMeta();
+    setBadge(false);
+})();
+</script>
+        </article>
+    </main>
+
+</div>
+
+<script>
+    const menuBtn = document.getElementById('menuBtn');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+    const menuLinks = document.querySelectorAll('.sidebar-menu a');
+
+    if (menuBtn && sidebar) {
+        const setSidebar = open => {
+            sidebar.classList.toggle('open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+            if (sidebarBackdrop) {
+                sidebarBackdrop.classList.toggle('active', open);
+            }
+            document.body.classList.toggle('sidebar-locked', open);
+        };
+
+        menuBtn.addEventListener('click', () => {
+            setSidebar(!sidebar.classList.contains('open'));
+        });
+
+        if (sidebarBackdrop) {
+            sidebarBackdrop.addEventListener('click', () => setSidebar(false));
+        }
+
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => setSidebar(false));
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && sidebar.classList.contains('open')) {
+                setSidebar(false);
+                menuBtn.focus();
+            }
+        });
+    }
+
+    // Theme Toggle Logic
+    const themeSwitch = document.getElementById('theme-switch');
+    const htmlElement = document.documentElement;
+    
+    // Sync switch state with current theme
+    if (htmlElement.getAttribute('data-theme') === 'light') {
+        themeSwitch.checked = true;
+    }
+
+    themeSwitch.addEventListener('change', () => {
+        const theme = themeSwitch.checked ? 'light' : 'dark';
+        htmlElement.setAttribute('data-theme', theme);
+        localStorage.setItem('theme', theme);
+    });
+
+    // Language Toggle Logic (On-Demand Switcher)
+    const langFaBtn = document.getElementById('langFa');
+    const langEnBtn = document.getElementById('langEn');
+
+    function setLanguage(lang) {
+        htmlElement.setAttribute('lang', lang);
+        htmlElement.setAttribute('dir', lang === 'en' ? 'ltr' : 'rtl');
+        localStorage.setItem('lang', lang);
+
+        if (langFaBtn && langEnBtn) {
+            langFaBtn.classList.toggle('active', lang === 'fa');
+            langFaBtn.setAttribute('aria-pressed', String(lang === 'fa'));
+            langEnBtn.classList.toggle('active', lang === 'en');
+            langEnBtn.setAttribute('aria-pressed', String(lang === 'en'));
+        }
+
+        const siteSearch = document.getElementById('siteSearch');
+        if (siteSearch) {
+            siteSearch.placeholder = lang === 'en' ? 'Search documentation…' : 'جستجو در سایت…';
+            siteSearch.setAttribute('aria-label', lang === 'en' ? 'Search documentation' : 'جستجو در سایت');
+        }
+
+        const activeLink = document.querySelector('.sidebar-menu a.active');
+        if (activeLink) {
+            const titleEl = activeLink.querySelector(lang === 'en' ? '.lang-en' : '.lang-fa');
+            if (titleEl) {
+                const siteName = lang === 'en' ? 'BSD Farsi' : 'بی‌اس‌دی فارسی';
+                document.title = `${titleEl.textContent.trim()} | ${siteName}`;
+            }
+        }
+
+        // Dispatch on-demand event for any page hooks or listeners
+        window.dispatchEvent(new CustomEvent('languageChange', { detail: { lang } }));
+    }
+
+    if (langFaBtn && langEnBtn) {
+        const initialLang = localStorage.getItem('lang') || 'fa';
+        setLanguage(initialLang);
+
+        langFaBtn.addEventListener('click', () => setLanguage('fa'));
+        langEnBtn.addEventListener('click', () => setLanguage('en'));
+    }
+    // Header shadow once the page is scrolled
+    const siteHeader = document.getElementById('siteHeader');
+
+    if (siteHeader) {
+        const syncHeaderShadow = () => {
+            siteHeader.classList.toggle('scrolled', window.scrollY > 4);
+        };
+        window.addEventListener('scroll', syncHeaderShadow, { passive: true });
+        syncHeaderShadow();
+    }
+
+    // Search
+    const searchBox = document.getElementById('headerSearch');
+
+    if (searchBox) {
+        const input = searchBox.querySelector('.search-input');
+        const resultsBox = searchBox.querySelector('.search-results');
+        const mobileToggleBtn = document.getElementById('searchMobileToggle');
+        const mobileCloseBtn = document.getElementById('searchMobileClose');
+        const indexUrl = searchBox.dataset.index;
+        const baseUrl = searchBox.dataset.base || '';
+
+        const openMobileSearch = () => {
+            searchBox.classList.add('mobile-open');
+            document.body.classList.add('search-open');
+            setTimeout(() => input.focus(), 60);
+            if (input.value.trim().length >= 2) {
+                run();
+            }
+        };
+
+        const closeMobileSearch = () => {
+            searchBox.classList.remove('mobile-open');
+            document.body.classList.remove('search-open');
+            closeResults();
+            input.blur();
+        };
+
+        if (mobileToggleBtn) {
+            mobileToggleBtn.addEventListener('click', openMobileSearch);
+        }
+
+        if (mobileCloseBtn) {
+            mobileCloseBtn.addEventListener('click', closeMobileSearch);
+        }
+
+        // Zero-width marks, harakat and spaces are ignored while typing
+        const IGNORABLE = '[\\s\\u200b-\\u200f\\u2060-\\u206f\\u064b-\\u0652\\ufeff]*';
+        // Every spelling variant of a letter maps to a class covering them all,
+        // so a query typed with Arabic letters still matches the Persian text.
+        const VARIANTS = {
+            'ی': '[یيى]', 'ي': '[یيى]', 'ى': '[یيى]',
+            'ک': '[کک]', 'ك': '[کک]',
+            'ا': '[اأإآٱ]', 'أ': '[اأإآٱ]', 'إ': '[اأإآٱ]',
+            'آ': '[اأإآٱ]', 'ٱ': '[اأإآٱ]',
+            'ه': '[هة]', 'ة': '[هة]',
+            'و': '[وؤ]', 'ؤ': '[وؤ]'
+        };
+
+        let docs = null;
+        let loading = null;
+        let activeIndex = -1;
+        let resultLinks = [];
+
+        const escapeChar = ch => ch.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        // Turn a query token into a tolerant pattern so that Arabic/Persian
+        // spelling variants and ZWNJ still match the indexed text.
+        const tokenPattern = token => Array.from(token)
+            .map(ch => (/\s/.test(ch) ? IGNORABLE : (VARIANTS[ch] || escapeChar(ch))))
+            .join('');
+
+        const buildPattern = query => {
+            const tokens = query.split(/\s+/).filter(Boolean).map(tokenPattern);
+            return tokens.length ? new RegExp(tokens.join('|'), 'gi') : null;
+        };
+
+        const countMatches = (text, re) => {
+            re.lastIndex = 0;
+            const matches = text.match(re);
+            return matches ? matches.length : 0;
+        };
+
+        const search = query => {
+            const re = buildPattern(query);
+            if (!re || !docs) return [];
+
+            const hits = [];
+            for (const doc of docs) {
+                const title = doc.title || '';
+                const text = doc.text || '';
+                const inTitle = countMatches(title, re);
+                const inText = countMatches(text, re);
+                if (!inTitle && !inText) continue;
+                hits.push({ doc, title, text, score: inTitle * 6 + inText });
+            }
+
+            hits.sort((a, b) => b.score - a.score);
+            return hits.slice(0, 12);
+        };
+
+        const loadIndex = () => {
+            if (!loading) {
+                loading = fetch(indexUrl)
+                    .then(response => {
+                        if (!response.ok) throw new Error(response.status);
+                        return response.json();
+                    })
+                    .then(data => { docs = (data && data.docs) || []; })
+                    .catch(() => { docs = []; });
+            }
+            return loading;
+        };
+
+        // Build highlighted text as DOM nodes (never inject raw HTML)
+        const highlight = (text, re) => {
+            const fragment = document.createDocumentFragment();
+            re.lastIndex = 0;
+            let last = 0;
+            let match;
+
+            while ((match = re.exec(text)) !== null) {
+                if (match.index > last) {
+                    fragment.appendChild(document.createTextNode(text.slice(last, match.index)));
+                }
+                const mark = document.createElement('mark');
+                mark.textContent = match[0];
+                fragment.appendChild(mark);
+                last = match.index + match[0].length;
+                if (!match[0].length) re.lastIndex++;
+            }
+
+            if (last < text.length) {
+                fragment.appendChild(document.createTextNode(text.slice(last)));
+            }
+            return fragment;
+        };
+
+        const buildSnippet = (text, re) => {
+            re.lastIndex = 0;
+            const match = re.exec(text);
+            const from = match ? Math.max(0, match.index - 50) : 0;
+            const to = match
+                ? Math.min(text.length, match.index + match[0].length + 90)
+                : Math.min(text.length, 160);
+
+            return (from > 0 ? '…' : '') +
+                   text.slice(from, to).replace(/\s+/g, ' ').trim() +
+                   (to < text.length ? '…' : '');
+        };
+
+        const closeResults = () => {
+            resultsBox.classList.remove('open');
+            resultsBox.textContent = '';
+            resultLinks = [];
+            activeIndex = -1;
+        };
+
+        const setActive = index => {
+            if (!resultLinks.length) return;
+            activeIndex = (index + resultLinks.length) % resultLinks.length;
+            resultLinks.forEach((link, i) => link.classList.toggle('active', i === activeIndex));
+            const active = resultLinks[activeIndex];
+            if (active) active.scrollIntoView({ block: 'nearest' });
+        };
+
+        const showMessage = message => {
+            closeResults();
+            const empty = document.createElement('div');
+            empty.className = 'search-empty';
+            empty.textContent = message;
+            resultsBox.appendChild(empty);
+            resultsBox.classList.add('open');
+        };
+
+        const render = query => {
+            const hits = search(query);
+            if (!hits.length) {
+                showMessage('نتیجه‌ای یافت نشد.');
+                return;
+            }
+
+            const re = buildPattern(query);
+            closeResults();
+
+            hits.forEach(hit => {
+                const link = document.createElement('a');
+                link.className = 'search-result';
+                link.href = baseUrl + hit.doc.location;
+
+                const title = document.createElement('div');
+                title.className = 'search-result-title';
+                title.appendChild(highlight(hit.title, re));
+                link.appendChild(title);
+
+                if (hit.text) {
+                    const snippet = document.createElement('div');
+                    snippet.className = 'search-result-snippet';
+                    snippet.appendChild(highlight(buildSnippet(hit.text, re), re));
+                    link.appendChild(snippet);
+                }
+
+                link.addEventListener('click', closeMobileSearch);
+
+                resultsBox.appendChild(link);
+                resultLinks.push(link);
+            });
+
+            resultsBox.classList.add('open');
+        };
+
+        const query = () => input.value.trim();
+
+        const run = () => {
+            const current = query();
+            if (current.length < 2) {
+                closeResults();
+                return;
+            }
+            loadIndex().then(() => {
+                if (query() === current) render(current);
+            });
+        };
+
+        let debounce;
+        input.addEventListener('input', () => {
+            clearTimeout(debounce);
+            debounce = setTimeout(run, 180);
+        });
+
+        input.addEventListener('focus', run);
+
+        input.addEventListener('keydown', event => {
+            if (event.key === 'ArrowDown') {
+                event.preventDefault();
+                if (!resultLinks.length) return;
+                if (!resultsBox.classList.contains('open')) setActive(0);
+                else setActive(activeIndex + 1);
+            } else if (event.key === 'ArrowUp') {
+                event.preventDefault();
+                setActive(activeIndex - 1);
+            } else if (event.key === 'Enter') {
+                if (resultLinks[activeIndex]) {
+                    event.preventDefault();
+                    window.location.href = resultLinks[activeIndex].href;
+                    closeMobileSearch();
+                }
+            } else if (event.key === 'Escape') {
+                closeResults();
+                if (searchBox.classList.contains('mobile-open')) {
+                    closeMobileSearch();
+                } else {
+                    input.blur();
+                }
+            }
+        });
+
+        document.addEventListener('click', event => {
+            if (!searchBox.contains(event.target)) {
+                closeResults();
+                if (searchBox.classList.contains('mobile-open')) {
+                    closeMobileSearch();
+                }
+            }
+        });
+
+        document.addEventListener('keydown', event => {
+            const openSearch = event.key === 'k' && (event.ctrlKey || event.metaKey);
+            const slashSearch = event.key === '/' && document.activeElement !== input
+                && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+
+            if (openSearch || slashSearch) {
+                event.preventDefault();
+                if (window.innerWidth <= 768) {
+                    openMobileSearch();
+                } else {
+                    input.focus();
+                    input.select();
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>

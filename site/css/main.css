@@ -1096,3 +1096,455 @@ html[lang="en"] .doc-section p {
         height: 28px;
     }
 }
+
+/* ---------- Documentation Tables ---------- */
+.doc-section table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-size: 0.95rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.doc-section th,
+.doc-section td {
+    padding: 12px 14px;
+    border: 1px solid var(--border-color);
+    text-align: start;
+    vertical-align: top;
+}
+
+.doc-section th {
+    background-color: rgba(204, 34, 41, 0.1);
+    color: var(--text-strong);
+    font-weight: 700;
+}
+
+.doc-section tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .doc-section tr:nth-child(even) td {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* ---------- Online BSD Browser Lab ---------- */
+.bsd-lab-shell {
+    margin: 28px 0 36px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background-color: var(--bg-color);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.bsd-lab-shell:fullscreen {
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #0d1117;
+}
+
+.bsd-lab-shell:fullscreen .bsd-viewport {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+}
+
+.bsd-lab-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.bsd-lab-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.bsd-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #8b949e;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bsd-lab-shell[data-state="running"] .bsd-status-dot {
+    background-color: #3fb950;
+    box-shadow: 0 0 8px rgba(63, 185, 80, 0.65);
+}
+
+.bsd-era-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color);
+    background-color: rgba(204, 34, 41, 0.12);
+    color: var(--primary-hover);
+}
+
+.bsd-lab-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.bsd-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+}
+
+.bsd-btn:hover:not(:disabled) {
+    border-color: var(--primary-hover);
+    color: var(--primary-hover);
+    background-color: rgba(204, 34, 41, 0.08);
+}
+
+.bsd-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.bsd-btn-primary {
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    border-color: transparent;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(204, 34, 41, 0.35);
+}
+
+.bsd-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.08);
+    color: #ffffff !important;
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+}
+
+.bsd-profile-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.bsd-profile-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.15s ease;
+    touch-action: manipulation;
+}
+
+.bsd-profile-btn:hover {
+    border-color: var(--primary-hover);
+    background-color: rgba(204, 34, 41, 0.06);
+}
+
+.bsd-profile-btn.active {
+    border-color: var(--primary-color);
+    background-color: rgba(204, 34, 41, 0.13);
+    box-shadow: inset 0 0 0 1px var(--primary-color);
+}
+
+.bsd-profile-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-strong);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 6px;
+}
+
+.bsd-profile-meta {
+    font-size: 0.76rem;
+    opacity: 0.8;
+}
+
+.bsd-profile-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-color);
+}
+
+[data-theme="light"] .bsd-profile-tag {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+
+.bsd-viewport {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    background-color: #090c10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bsd-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+    background-color: #ffffff;
+}
+
+.bsd-standby {
+    padding: 32px 24px;
+    max-width: 600px;
+    text-align: center;
+    color: #e6edf3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.bsd-standby-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary-hover), var(--primary-color));
+    color: #ffffff;
+    font-weight: 900;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(204, 34, 41, 0.4);
+}
+
+.bsd-standby h3 {
+    margin: 0;
+    color: #ffffff !important;
+    font-size: 1.3rem;
+}
+
+.bsd-standby p {
+    margin: 0;
+    text-align: center !important;
+    color: #b1bac4 !important;
+    font-size: 0.95rem !important;
+    line-height: 1.7;
+}
+
+.bsd-standby-specs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.bsd-spec-pill {
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid #30363d;
+    background-color: #161b22;
+    color: #c9d1d9;
+}
+
+.bsd-standby-cta {
+    min-height: 44px;
+    padding: 10px 24px;
+    font-size: 0.96rem;
+    margin-top: 4px;
+}
+
+.bsd-lab-note {
+    padding: 10px 16px;
+    font-size: 0.83rem;
+    background-color: var(--sidebar-bg);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ---------- Cloud Providers & Cheatsheet Grids ---------- */
+.bsd-cloud-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 22px 0 30px 0;
+}
+
+.bsd-cloud-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.bsd-cloud-card:hover {
+    border-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.bsd-cloud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.bsd-cloud-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text-strong);
+}
+
+.bsd-cloud-badge {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background-color: rgba(204, 34, 41, 0.12);
+    color: var(--primary-hover);
+    white-space: nowrap;
+}
+
+.bsd-cloud-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--text-color);
+    margin: 0;
+    flex: 1;
+}
+
+.bsd-cheatsheet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.bsd-cmd-card {
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bsd-cmd-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    direction: ltr;
+}
+
+.bsd-cmd-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86rem;
+    color: var(--primary-hover);
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.bsd-copy-btn {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.73rem;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.bsd-copy-btn:hover {
+    border-color: var(--primary-hover);
+    color: var(--primary-hover);
+}
+
+.bsd-cmd-desc {
+    font-size: 0.84rem;
+    color: var(--text-color);
+    line-height: 1.55;
+}
+
+@media (max-width: 768px) {
+    .bsd-viewport {
+        height: 460px;
+    }
+
+    .bsd-profile-strip {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 560px) {
+    .bsd-viewport {
+        height: 410px;
+    }
+
+    .bsd-profile-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .bsd-lab-toolbar {
+        padding: 10px 12px;
+    }
+
+    .bsd-standby {
+        padding: 20px 14px;
+    }
+}
+

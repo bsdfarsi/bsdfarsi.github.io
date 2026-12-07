@@ -11,6 +11,7 @@ plugins:
 
 nav:
   - نصب NetBSD در QEMU/KVM: index.md
+  - آزمایش آنلاین FreeBSD و خانواده BSD: try-freebsd.md
   - معرفی سیستم‌عامل DragonflyBSD: dragonflybsd.md
   - اولین رویداد (FreeBSD Day): freebsd-day.md
   - مرام‌نامه جامعه: rules.md
