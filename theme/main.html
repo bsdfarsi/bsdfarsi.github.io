@@ -131,6 +131,7 @@
                     <span class="lang-fa">{{ item.title }}</span>
                     <span class="lang-en">
                         {% if 'dragonflybsd' in item.url %}Introduction to DragonFly BSD
+                        {% elif 'try-freebsd' in item.url %}Try FreeBSD & BSD Online
                         {% elif 'freebsd-day' in item.url %}First Online Event (FreeBSD Day)
                         {% elif 'rules' in item.url %}Community Code of Conduct
                         {% elif 'license' in item.url %}License Analysis (BSD vs GPL)
